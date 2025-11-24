@@ -1,0 +1,18 @@
+---
+- name: Тестовый прогон на локальной машине
+  hosts: all
+  gather_facts: yes  # Собираем информацию о системе (ОС, IP и т.д.)
+  
+  tasks:
+    - name: Проверка связи (Ping)
+      ansible.builtin.ping:
+
+    - name: Вывести отладочную информацию
+      ansible.builtin.debug:
+        msg: "Привет! Ansible успешно запущен на {{ ansible_distribution }} {{ ansible_distribution_version }}"
+
+    - name: Создать проверочный файл
+      ansible.builtin.copy:
+        content: "Если вы читаете это, значит Semaphore/Ansible работает! Время: {{ ansible_date_time.time }}"
+        dest: /tmp/ansible_check.txt
+        mode: '0644'
